@@ -1,0 +1,74 @@
+{
+  "name": "dot-template",
+  "displayName": "doT Template",
+  "description": "Language support for doT.js templates with [[ ]] delimiters",
+  "version": "0.0.1",
+  "publisher": "dabdoob",
+  "author": {
+    "name": "Dabdoob",
+    "email": "dev@dabdoob.com"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "dot",
+    "doT",
+    "doT.js",
+    "template",
+    "templating"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:dot-template"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "dot-template",
+        "aliases": [
+          "doT Template",
+          "dot-template",
+          "doT"
+        ],
+        "extensions": [
+          ".dot"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dot-template",
+        "scopeName": "source.dot-template",
+        "path": "./syntaxes/dot-template.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.yaml": "yaml",
+          "meta.embedded.expression.js": "javascript",
+          "text.html.basic": "html"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

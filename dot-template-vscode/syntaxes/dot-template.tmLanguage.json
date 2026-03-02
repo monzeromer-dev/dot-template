@@ -1,0 +1,147 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "doT Template",
+  "scopeName": "source.dot-template",
+  "patterns": [
+    { "include": "#front-matter" },
+    { "include": "#interpolation" },
+    { "include": "#conditional-end" },
+    { "include": "#conditional-else" },
+    { "include": "#conditional" },
+    { "include": "#loop-end" },
+    { "include": "#loop" },
+    { "include": "#block-end" },
+    { "include": "#block-definition" },
+    { "include": "#block-call" },
+    { "include": "#html" }
+  ],
+  "repository": {
+    "front-matter": {
+      "begin": "\\A(---)\\s*$",
+      "end": "^(---)\\s*$",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.front-matter.begin.dot-template" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.front-matter.end.dot-template" }
+      },
+      "name": "meta.front-matter.dot-template",
+      "contentName": "meta.embedded.block.yaml",
+      "patterns": [
+        { "include": "source.yaml" }
+      ]
+    },
+    "interpolation": {
+      "begin": "(\\[\\[=)",
+      "end": "(\\]\\])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.interpolation.begin.dot-template" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.section.interpolation.end.dot-template" }
+      },
+      "name": "meta.interpolation.dot-template",
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+    "conditional": {
+      "begin": "(\\[\\[\\?)(?!\\?|\\])",
+      "end": "(\\]\\])",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.conditional.begin.dot-template" }
+      },
+      "endCaptures": {
+        "1": { "name": "keyword.control.conditional.end.dot-template" }
+      },
+      "name": "meta.conditional.dot-template",
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+    "conditional-else": {
+      "begin": "(\\[\\[\\?\\?)",
+      "end": "(\\]\\])",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.conditional-else.begin.dot-template" }
+      },
+      "endCaptures": {
+        "1": { "name": "keyword.control.conditional-else.end.dot-template" }
+      },
+      "name": "meta.conditional-else.dot-template",
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+    "conditional-end": {
+      "match": "(\\[\\[\\?)(\\]\\])",
+      "captures": {
+        "1": { "name": "keyword.control.conditional-end.begin.dot-template" },
+        "2": { "name": "keyword.control.conditional-end.end.dot-template" }
+      },
+      "name": "meta.conditional-end.dot-template"
+    },
+    "loop": {
+      "begin": "(\\[\\[~)(?!\\])",
+      "end": "(\\]\\])",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.loop.begin.dot-template" }
+      },
+      "endCaptures": {
+        "1": { "name": "keyword.control.loop.end.dot-template" }
+      },
+      "name": "meta.loop.dot-template",
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+    "loop-end": {
+      "match": "(\\[\\[~)(\\]\\])",
+      "captures": {
+        "1": { "name": "keyword.control.loop-end.begin.dot-template" },
+        "2": { "name": "keyword.control.loop-end.end.dot-template" }
+      },
+      "name": "meta.loop-end.dot-template"
+    },
+    "block-definition": {
+      "match": "(\\[\\[##)\\s*([a-zA-Z_][a-zA-Z0-9_.]*[a-zA-Z0-9_])\\s*(:)",
+      "captures": {
+        "1": { "name": "punctuation.definition.block.begin.dot-template" },
+        "2": { "name": "entity.name.function.block.dot-template" },
+        "3": { "name": "punctuation.separator.block.dot-template" }
+      },
+      "name": "meta.block-definition.dot-template"
+    },
+    "block-end": {
+      "match": "(#\\]\\])",
+      "captures": {
+        "1": { "name": "punctuation.definition.block.end.dot-template" }
+      },
+      "name": "meta.block-end.dot-template"
+    },
+    "block-call": {
+      "begin": "(\\[\\[#)(?!#)",
+      "end": "(\\]\\])",
+      "beginCaptures": {
+        "1": { "name": "entity.name.function.block-call.begin.dot-template" }
+      },
+      "endCaptures": {
+        "1": { "name": "entity.name.function.block-call.end.dot-template" }
+      },
+      "name": "meta.block-call.dot-template",
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+    "html": {
+      "patterns": [
+        { "include": "text.html.basic" }
+      ]
+    }
+  }
+}

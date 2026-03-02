@@ -1,0 +1,10 @@
+id = "dot-template"
+name = "doT Template"
+version = "0.0.1"
+schema_version = 1
+authors = ["Dabdoob <dev@dabdoob.com>"]
+description = "Language support for doT.js templates with [[ ]] delimiters"
+
+[grammars.dot_template]
+repository = "file:///home/monzer-omer/Code/Work/dabdoob-core-main/dot-template-zed/grammars/tree-sitter-dot-template"
+rev = "3a12a47f0ab58d5fcfb70a19411cdf5cdf1c23d0"
